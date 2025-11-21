@@ -28,9 +28,10 @@ public class AdminController {
 
     @GetMapping("/edit/{id}")
     public String showEditForm(@PathVariable Long id, Model model) {
-        model.addAttribute("user", userService.showUserById(id));
+        model.addAttribute("users", userService.getAllUsers());
         model.addAttribute("roles", roleService.getAllRoles());
-        return "user-form";
+        model.addAttribute("selectedUser", userService.showUserById(id));
+        return "admin";
     }
 
     @GetMapping
@@ -46,10 +47,18 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    @DeleteMapping("/delete/{id}")
+    @PostMapping("/delete/{id}")
     public String deleteUser(@PathVariable("id") Long id) {
         userService.deleteUser(id);
         return "redirect:/admin";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String showDeleteModal(@PathVariable Long id, Model model) {
+        model.addAttribute("users", userService.getAllUsers());
+        model.addAttribute("roles", roleService.getAllRoles());
+        model.addAttribute("deleteUser", userService.showUserById(id));
+        return "admin";
     }
 
     @PostMapping("/save")

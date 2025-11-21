@@ -49,8 +49,8 @@ public class Role implements GrantedAuthority {
         if (this == o) return true;
         if (!(o instanceof Role)) return false;
         Role r = (Role) o;
-        return id == r.id &&
-                role.equals(r.role);
+        return Objects.equals(id, r.id) &&
+                Objects.equals(role, r.role);
     }
 
     @Override
